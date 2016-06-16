@@ -1,3 +1,5 @@
+I am using the image installation for Smarthome.py V1.0 & SmartVisu V2.7 available from mknx (https://github.com/mknx/smarthome). The described upgrade procedure has been tested only with this installation.
+
 There are some warnings to be found in different forums. You should not upgrade a working Raspbian installation to a new distribution if you don't know exactly what you are doing.
 
 A new Raspberry Pi 2, a certain curiosity and an outlook to benefit from improved accessability of GPIO via Python scripts have made me ignore all warnings - after having made a backup !!
@@ -79,4 +81,4 @@ After a reboot, Smarthome/Smartvisu is running again but with limited functional
 
 Since the image version of Smarthome/Smartvisu is running with lighttpd as webserver I recommend to leave the Apache2 package uninstalled. If you want to use Apache instead you have to re-configure it to run Smartvisu.
 
-Smarthome and also the eibd are still being started by init scripts. To control this via systemd, some modifications have to be made which will be described shortly. 
+Smarthome and also the eibd are still being started by init scripts. To control this via systemd, some modifications have to be made which will be described soon. 
