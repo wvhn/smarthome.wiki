@@ -10,11 +10,11 @@ First there are some preparations to be made in order to ensure that no damaged 
 
     sudo nano /etc/apt/sources.list
 
-enter the following line and put a comment mark at the beginnig of all others:
+Enter the following line and put comment marks '#' at the beginnig of all others:
 
     deb http://mirrordirector.raspbian.org/raspbian/ jessie main contrib non-free rpi
 
-Then old package source need to be removed from "/etc/apt/sources.list.d/".
+Then the old package sources need to be removed from "/etc/apt/sources.list.d/".
 
     sudo rm -f /etc/apt/sources.list.d/*
 
@@ -32,7 +32,7 @@ Now update the package lists:
 
 and start upgrading the packages:
 
-   sudo apt-get upgrade
+    sudo apt-get upgrade
 
 If everything works fine be happy. In my case, the upgrade process stopped because the public key for the signed packages was not available.
 
@@ -44,4 +44,17 @@ The solution is described here: http://ccm.net/faq/809-debian-apt-get-no-pubkey-
     gpg -a --export 82B1XXXXXXXXXXXX | sudo apt-key add -
 
 while '82B1XXXXXXXXXXXX' needs to be replaced by the PUBKEY identification from the error message.
+If no further error messages occur, start the distribution upgrade:
+
+    sudo apt-get dist-upgrade
+
+In my setup, the owserver components caused an error again:
+    dpkg: error processing archive /var/cache/apt/archives/owfs-common_2.9p8-6_all.deb (--unpack):
+ trying to overwrite '/usr/share/man/man5/owfs.5.gz', which is also in package owserver 2.9p1-1.0
+
+There are several solutions to be found on the net to force the installation. I deleted the owserver packages 
+    sudo rm "/var/cache/apt/archives/owserver_2.9p8-6_armhf.deb"
+    sudo rm "/var/cache/apt/archives/owfs-common_2.9p8-6_all.deb"
+and installed all other packages with
+    sudo dpkg -i /var/cache/apt/archives/*.deb
  
