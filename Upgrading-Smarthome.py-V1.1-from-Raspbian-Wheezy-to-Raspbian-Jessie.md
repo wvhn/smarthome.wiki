@@ -2,7 +2,9 @@ There are some warnings to be found in different forums. You should not upgrade 
 
 A new Raspberry Pi 2, a certain curiosity and an outlook to benefit from improved accessability of GPIO via Python scripts have made me ignore all warnings - after having made a backup !!
 
-An excellent German manual can be found here: https://www.elektronik-kompendium.de/sites/raspberry-pi/2005051.htm
+An excellent German manual can be found here: 
+https://www.elektronik-kompendium.de/sites/raspberry-pi/2005051.htm. 
+Therefore I am giving only a rough summary over the necessary steps and some workarounds I had to do.
 
 First there are some preparations to be made in order to ensure that no damaged packages are left on the system. After that, the package sources need to be updated. Otherwise the procedure will not use the new distribution:
 
@@ -24,6 +26,22 @@ and enter the following code:
 
     deb http://archive.raspberrypi.org/debian jessie main ui
 
-Now update the packages: 
+Now update the package lists: 
 
     sudo apt-get update
+
+and start upgrading the packages:
+
+   sudo apt-get upgrade
+
+If everything works fine be happy. In my case, the upgrade process stopped because the public key for the signed packages was not available.
+
+    W: GPG error: http://archive.raspberrypi.org jessie Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 82B1XXXXXXXXXXXX
+
+The solution is described here: http://ccm.net/faq/809-debian-apt-get-no-pubkey-gpg-error
+
+    gpg --keyserver pgpkeys.mit.edu --recv-key  82B1XXXXXXXXXXXX
+    gpg -a --export 82B1XXXXXXXXXXXX | sudo apt-key add -
+
+while '82B1XXXXXXXXXXXX' needs to be replaced by the PUBKEY identification from the error message.
+ 
