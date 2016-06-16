@@ -45,8 +45,7 @@ while '82B1XXXXXXXXXXXX' needs to be replaced by the PUBKEY identification from 
 
 In my setup, the owserver components caused an error again:
 
-    dpkg: error processing archive /var/cache/apt/archives/owfs-common_2.9p8-6_all.deb (--unpack):
- trying to overwrite '/usr/share/man/man5/owfs.5.gz', which is also in package owserver 2.9p1-1.0
+    dpkg: error processing archive /var/cache/apt/archives/owfs-common_2.9p8-6_all.deb (--unpack): trying to overwrite '/usr/share/man/man5/owfs.5.gz', which is also in package owserver 2.9p1-1.0
 
 There are several solutions to be found on the net to force the installation. I deleted the owserver packages 
 
@@ -59,7 +58,7 @@ and installed all other packages with
  
 If there are further error messages try 
 
-   sudo apt-get -f install
+    sudo apt-get -f install
 
 Then check the installation with
 
@@ -80,3 +79,4 @@ After a reboot, Smarthome/Smartvisu is running again but with limited functional
 
 Since the image version of Smarthome/Smartvisu is running with lighttpd as webserver I recommend to leave the Apache2 package uninstalled. If you want to use Apache instead you have to re-configure it to run Smartvisu.
 
+Smarthome and also the eibd are still being started by init scripts. To control this via systemd, some modifications have to be made which will be described shortly. 
