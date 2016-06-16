@@ -7,11 +7,9 @@ https://www.elektronik-kompendium.de/sites/raspberry-pi/2005051.htm.
 Therefore I am giving only a rough summary over the necessary steps and some workarounds I had to do.
 
 First there are some preparations to be made in order to ensure that no damaged packages are left on the system. After that, the package sources need to be updated. Otherwise the procedure will not use the new distribution:
-
     sudo nano /etc/apt/sources.list
 
 Enter the following line and put comment marks '#' at the beginnig of all others:
-
     deb http://mirrordirector.raspbian.org/raspbian/ jessie main contrib non-free rpi
 
 Then the old package sources need to be removed from "/etc/apt/sources.list.d/".
