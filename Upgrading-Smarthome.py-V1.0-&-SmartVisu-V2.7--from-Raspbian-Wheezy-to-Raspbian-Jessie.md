@@ -41,7 +41,7 @@ The solution is described here: http://ccm.net/faq/809-debian-apt-get-no-pubkey-
     gpg --keyserver pgpkeys.mit.edu --recv-key  82B1XXXXXXXXXXXX
     gpg -a --export 82B1XXXXXXXXXXXX | sudo apt-key add -
 
-while '82B1XXXXXXXXXXXX' needs to be replaced by the PUBKEY identification from the error message. Then re-start the upgrade. If no further error messages occur, start the distribution upgrade:
+installs the key while '82B1XXXXXXXXXXXX' needs to be replaced by the PUBKEY identification from the error message. Then re-start the upgrade. If no further error messages occur, start the distribution upgrade:
 
     sudo apt-get dist-upgrade
 
@@ -80,5 +80,15 @@ After a reboot, Smarthome/Smartvisu is running again but with limited functional
     pip install ephem
 
 Since the image version of Smarthome/Smartvisu is running with lighttpd as webserver I recommend to leave the Apache2 package uninstalled. If you want to use Apache instead you have to re-configure it to run Smartvisu.
+
+From here, we have the full functionality of Smarthome/Smartvisu again. The installation is reasonably lean. I compared the package list of Jessie light with the installed one and found no bigger useless packages. 
+
+To avoid starting the GUI at boot up use
+
+    sudo systemctl set-default multi-user.target
+
+Now check the status of all running packages with
+
+    sudo systemctl 
 
 Smarthome and also the eibd are still being started by init scripts. To control this via systemd, some modifications have to be made which will be described soon. 
