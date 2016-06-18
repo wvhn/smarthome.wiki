@@ -4,11 +4,11 @@ There are some warnings to be found in different forums. You should not upgrade 
 
 A new Raspberry Pi 2, a certain curiosity and an outlook to benefit from improved accessability of GPIO via Python scripts have made me ignore all warnings - **after having made a backup !!**
 
-An excellent German manual can be found here: 
+An excellent German tutorial can be found here: 
 https://www.elektronik-kompendium.de/sites/raspberry-pi/2005051.htm. 
 Therefore I am giving only a rough summary over the necessary steps and some workarounds I had to do.
 
-First there are some preparations to be made in order to ensure that no damaged packages are left on the system. After that, the package sources need to be updated. Otherwise the procedure will only update the existing Wheezy distribution:
+As written in the tutorial there are some preparations to be made in order to ensure that no damaged packages are left on the system. After that, the package sources need to be updated. Otherwise the procedure will only update the existing Wheezy distribution:
 
     sudo nano /etc/apt/sources.list
 
@@ -143,5 +143,41 @@ Since the new service is namend "smarthome" while the old one was "smarthome.py"
 
 ### Updating eibd to systemd control
 
-to be continued ...
+The old init script has the parameters stored in "/etc/defaut/eibd":
 
+    EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
+    EIB_ADDR="0.0.1"
+    EIB_IF="tpuarts:/dev/ttyAMA0"
+    EIB_UID="admin"
+
+and calls the eibd with these parameters. We change the file for usage with systemd:
+
+    # /etc/default/eibd
+    # Command line parameters for eibd using sytemd
+    EIBD_OPTIONS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp --eibaddr=0.0.1 tpuarts:/dev/ttyAMA0"
+
+Then we create the new service file "/lib/systemd/system/eibd.service":
+
+    # /lib/systemd/system/eibd.service
+    [Unit]
+      Description=EIB Daemon 
+      After=network.target 
+
+    [Service] 
+      EnvironmentFile=/etc/default/eibd 
+      ExecStart=/usr/bin/eibd --pid-file=/var/run/eibd/eibd.pid $EIBD_OPTIONS 
+      Type=forking 
+      PIDFile=/var/run/eibd/eibd.pid 
+      User=admin
+
+    [Install] 
+      WantedBy=multi-user.target
+
+To create the suitable permissions for the eibd tmpfiles we create the file "/etc/tmpfiles.d/eibd.conf" and enter
+
+    D    /var/run/eibd 0744 admin admin
+
+At last we systemd start eibd automatically at boot-up:
+
+    sudo systemctl daemon-reload
+    systemctl enable eibd.service 
