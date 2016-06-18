@@ -106,9 +106,36 @@ There are a few packages not yet controlled by systemd (marked with "LSB" in fro
     smarthome.py.service     loaded active running   LSB: Start SmartHome.py
     smbd.service             loaded active running   LSB: start Samba SMB/CIFS daemon (smbd)
 
-## Updating Smrthome.py to systemd control
+# Updating Smarthome.py to systemd control
 
-The .service file for smarthome.py is described in https://knx-user-forum.de/forum/supportforen/smarthome-py/868029-raspberry-2-debian-jessie-smarthome-py-startet-nicht-sofort-über-systemd?p=927245#post927245. There are some modifications to be made to make smarthome write the PID file. These are listed in https://github.com/smarthomeNG/smarthome/pull/1/files. Since I have been upgrading from the "old" image, the folder structure and user is slightly different in my setup. So the path informations in all the above linked codes have to be moved from
+To bring smarthome under control of systemd create a new .service fil:
+
+   sudo nano /etc/systemd/system/smarthome.service
+
+and enter
+
+    [Unit]
+      Description=smarthome.py 
+      daemon After=network.target  
+    [Service]
+      Type=forking
+      ExecStart=/usr/bin/python3 /usr/smarthome/bin/smarthome.py
+      User=admin
+      PIDFile=/usr/smarthome/var/run/smarthome.pid
+      Restart=on-abort  
+    [Install]
+      WantedBy=default.target
+
+There are some modifications to be made to make smarthome write the PID file. These are listed in https://github.com/smarthomeNG/smarthome/pull/1/files. Since I have been upgrading from the "old" image, the folder structure and user is slightly different in my setup. So the path information in the above linked codes have to be changed from
 "/usr/local/smarthome/bin/smarthome.py" to "/usr/smarthome/bin/smarthome.py" and the User from "User=smarthome" to
 "User=admin".
+
+To automatically start smarthome after boot-up type 
+
+    sudo systemctl daemon-reload
+    sudo systemctl enable smarthome.service
+
+Since the new service is namend "smarthome" while the old one was "smarthome.py" I removed the old service from init by typing
+
+    sudo insserv -r smarthome.py
 
