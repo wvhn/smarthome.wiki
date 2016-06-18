@@ -137,5 +137,10 @@ To automatically start smarthome after boot-up type
 
 Since the new service is namend "smarthome" while the old one was "smarthome.py" I removed the old service from init by typing
 
-    sudo insserv -r smarthome.py
+    sudo update-rc.d smarthome.py
+
+
+### Updating eibd to systemd control
+
+to be continued ...
 
