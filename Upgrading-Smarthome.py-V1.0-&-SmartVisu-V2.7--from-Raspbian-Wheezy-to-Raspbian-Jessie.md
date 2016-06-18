@@ -106,11 +106,11 @@ There are a few packages not yet controlled by systemd (marked with "LSB" in fro
     smarthome.py.service     loaded active running   LSB: Start SmartHome.py
     smbd.service             loaded active running   LSB: start Samba SMB/CIFS daemon (smbd)
 
-# Updating Smarthome.py to systemd control
+### Updating Smarthome.py to systemd control
 
-To bring smarthome under control of systemd create a new .service fil:
+To bring smarthome under control of systemd create a new .service file:
 
-   sudo nano /etc/systemd/system/smarthome.service
+    sudo nano /etc/systemd/system/smarthome.service
 
 and enter
 
