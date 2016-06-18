@@ -2,13 +2,13 @@ I am using the image installation for Smarthome.py V1.0 & SmartVisu V2.7 availab
 
 There are some warnings to be found in different forums. You should not upgrade a working Raspbian installation to a new distribution if you don't know exactly what you are doing.
 
-A new Raspberry Pi 2, a certain curiosity and an outlook to benefit from improved accessability of GPIO via Python scripts have made me ignore all warnings - after having made a backup !!
+A new Raspberry Pi 2, a certain curiosity and an outlook to benefit from improved accessability of GPIO via Python scripts have made me ignore all warnings - **after having made a backup !!**
 
 An excellent German manual can be found here: 
 https://www.elektronik-kompendium.de/sites/raspberry-pi/2005051.htm. 
 Therefore I am giving only a rough summary over the necessary steps and some workarounds I had to do.
 
-First there are some preparations to be made in order to ensure that no damaged packages are left on the system. After that, the package sources need to be updated. Otherwise the procedure will not use the new distribution:
+First there are some preparations to be made in order to ensure that no damaged packages are left on the system. After that, the package sources need to be updated. Otherwise the procedure will only update the existing Wheezy distribution:
 
     sudo nano /etc/apt/sources.list
 
@@ -36,7 +36,7 @@ If everything works fine be happy. In my case, the upgrade process stopped becau
 
     W: GPG error: http://archive.raspberrypi.org jessie Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 82B1XXXXXXXXXXXX
 
-The solution is described here: http://ccm.net/faq/809-debian-apt-get-no-pubkey-gpg-error
+The solution is described here: http://ccm.net/faq/809-debian-apt-get-no-pubkey-gpg-error.
 
     gpg --keyserver pgpkeys.mit.edu --recv-key  82B1XXXXXXXXXXXX
     gpg -a --export 82B1XXXXXXXXXXXX | sudo apt-key add -
@@ -79,7 +79,7 @@ After a reboot, Smarthome/Smartvisu is running again but with limited functional
     sudo su
     pip install ephem
 
-Since the image version of Smarthome/Smartvisu is running with lighttpd as webserver I recommend to leave the Apache2 package uninstalled. If you want to use Apache instead you have to re-configure it to run Smartvisu.
+Since the image version of Smarthome/Smartvisu is running with lighttpd as webserver I decided to leave the Apache2 package uninstalled. If you want to use Apache instead you have to re-configure it to run Smartvisu.
 
 From here, we have the full functionality of Smarthome/Smartvisu again. The installation is reasonably lean. I compared the package list of Jessie light with the installed one and found no bigger useless packages. 
 
@@ -90,5 +90,20 @@ To avoid starting the GUI at boot up use
 Now check the status of all running packages with
 
     sudo systemctl 
+
+There are a few packages not yet controlled by systemd (marked with "LSB" in front of the service description:
+
+                             LOAD   ACTIVE SUB       DESCRIPTION
+    eibd.service             loaded active running   LSB: Start the eib daemon.
+    kbd.service              loaded active exited    LSB: Prepare console
+    networking.service       loaded active exited    LSB: Raise network interfaces.
+    nmbd.service             loaded active running   LSB: start Samba NetBIOS nameserver (nmbd)
+    ntp.service              loaded active running   LSB: Start NTP daemon
+    owftpd.service           loaded active running   LSB: 1-wire FTP server
+    owhttpd.service          loaded active running   LSB: Start the Tiny webserver for 1-wire control
+    owserver.service         loaded active running   LSB: Start the Backend server (daemon) for 1-wire control.
+    samba-ad-dc.service      loaded active exited    LSB: start Samba daemons for the AD DC
+    smarthome.py.service     loaded active running   LSB: Start SmartHome.py
+    smbd.service             loaded active running   LSB: start Samba SMB/CIFS daemon (smbd)
 
 Smarthome and also the eibd are still being started by init scripts. To control this via systemd, some modifications have to be made which will be described soon. 
