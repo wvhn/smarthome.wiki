@@ -106,4 +106,9 @@ There are a few packages not yet controlled by systemd (marked with "LSB" in fro
     smarthome.py.service     loaded active running   LSB: Start SmartHome.py
     smbd.service             loaded active running   LSB: start Samba SMB/CIFS daemon (smbd)
 
-Smarthome and also the eibd are still being started by init scripts. To control this via systemd, some modifications have to be made which will be described soon. 
+## Updating Smrthome.py to systemd control
+
+The .service file for smarthome.py is described in https://knx-user-forum.de/forum/supportforen/smarthome-py/868029-raspberry-2-debian-jessie-smarthome-py-startet-nicht-sofort-über-systemd?p=927245#post927245. There are some modifications to be made to make smarthome write the PID file. These are listed in https://github.com/smarthomeNG/smarthome/pull/1/files. Since I have been upgrading from the "old" image, the folder structure and user is slightly different in my setup. So the path informations in all the above linked codes have to be moved from
+"/usr/local/smarthome/bin/smarthome.py" to "/usr/smarthome/bin/smarthome.py" and the User from "User=smarthome" to
+"User=admin".
+
