@@ -173,7 +173,7 @@ Then we create the new service file "/lib/systemd/system/eibd.service":
     [Install] 
       WantedBy=multi-user.target
 
-To create the suitable permissions for the eibd tmpfiles we create the file "/etc/tmpfiles.d/eibd.conf" and enter
+To create the suitable permissions for eibd to write the PID file in the temporary folder /var/run/eibd  we create the file "/etc/tmpfiles.d/eibd.conf" and enter
 
     D    /var/run/eibd 0744 admin admin
 
