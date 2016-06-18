@@ -177,7 +177,7 @@ To create the suitable permissions for the eibd tmpfiles we create the file "/et
 
     D    /var/run/eibd 0744 admin admin
 
-At last we systemd start eibd automatically at boot-up:
+At last we tell systemd to start eibd automatically at boot-up:
 
     sudo systemctl daemon-reload
     systemctl enable eibd.service 
