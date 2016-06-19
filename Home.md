@@ -1,2 +1,6 @@
-Here are some modifications I made to smarthome.py (https://github.com/mknx/smarthome) on a Raspberry Pi 2 with ROT extension and PIUSV+ uninterruptable power supply
+Here are some modifications I made to smarthome.py (https://github.com/mknx/smarthome) on a Raspberry Pi 2 with ROT extension and PIUSV+ uninterruptable power supply.
+
+[1. Upgrading from Raspbian Wheezy to Raspbian Jessie](https://github.com/wvhn/smarthome/wiki/Upgrading-Smarthome.py-V1.0-&-SmartVisu-V2.7--from-Raspbian-Wheezy-to-Raspbian-Jessie)
+
+[2. Eliminating Conflicts between ROT and PIUSV+](https://github.com/wvhn/smarthome/wiki/Eliminating-Conflicts-between-ROT-and-PIUSV)
 
