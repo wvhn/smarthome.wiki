@@ -12,4 +12,22 @@ Look for the DS2482-100 Chip on the module. You will find Pins 7 (AD1) and 8 (AD
 ![ROT](https://raw.githubusercontent.com/wvhn/smarthome/912afe6c730412970388d15eeff12756de010c4c/images/RPi_ROT.jpg)        
 ![DS2482](https://raw.githubusercontent.com/wvhn/smarthome/912afe6c730412970388d15eeff12756de010c4c/images/DS2482.jpg)
 
-Now, the Onewire interface is on address 0x19 and the PIUSV+ works correctly. I have not yet configured Onewire on my Pi. I am planning to test it and give an explanation here, how to set up the new address correctly.
+The detection on the i2C interface delivers
+
+    admin@smarthome:/usr/smarthome$ sudo i2cdetect -y 1
+         0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+    00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+    10: -- -- -- -- -- -- -- -- 18 19 -- -- -- -- -- --
+    20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    50: 50 51 52 53 54 55 56 57 -- -- -- -- -- -- -- --
+    60: -- -- -- -- -- -- -- -- 68 -- -- -- -- -- -- --
+    70: -- -- -- -- -- -- -- --
+
+0x18 is the PIUSV+ 
+0x19 is the new address of the ROT Onewire interface
+0x50 - 57 represent the EEPROM on the ROT module
+0x68 addresses the real time clock
+
+Now, the PIUSV+ works correctly. I have not yet configured Onewire on my Pi but I'm planning to test it and give an explanation here, how to set up the new address correctly for smarthome.
