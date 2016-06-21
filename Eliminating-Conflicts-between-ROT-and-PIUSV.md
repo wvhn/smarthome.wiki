@@ -26,6 +26,7 @@ The detection on the i2C interface delivers
     70: -- -- -- -- -- -- -- --
 
 0x18 is the PIUSV+ 
+
 0x19 is the new address of the ROT Onewire interface
 0x50 - 57 represent the EEPROM on the ROT module
 0x68 addresses the real time clock
