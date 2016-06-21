@@ -28,6 +28,6 @@ The detection on the i2C interface delivers
 * 0x18 is the PIUSV+ 
 * 0x19 is the new address of the ROT Onewire interface
 * 0x50 - 57 represent the EEPROM on the ROT module
-* 0x68 addresses the real time clock
+* 0x68 addresses the real time clock on the ROT module
 
 Now, the PIUSV+ works correctly. I have not yet configured Onewire on my Pi but I'm planning to test it and give an explanation here, how to set up the new address correctly for smarthome.
