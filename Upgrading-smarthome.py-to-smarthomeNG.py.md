@@ -45,8 +45,7 @@ The result may look like this:
 
             plugins/uzsu/
             var/run/
-
-
-no changes added to commit (use "git add" and/or "git commit -a")
+    
+    no changes added to commit (use "git add" and/or "git commit -a")
 
  
