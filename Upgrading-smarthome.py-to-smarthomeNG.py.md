@@ -24,7 +24,7 @@ The result will be:
     origin  https://github.com/smarthomeNG/smarthome (fetch)
     origin  https://github.com/smarthomeNG/smarthome (push)
 
-Now, the new version can be downloaded with "git pull". Changes you have made before to smarthome sources will get lost unless you check them out or make a backup before. To check which files may be affected type
+Now, the new version can be downloaded with "git pull". Changes you have made before to smarthome sources will cause conflicts which you have to solve with the appropriate git commands or move them out of the smarthome directory,   make a backup and restore them after the update (if necessary). To check which files may be affected type
 
     git status
 
@@ -48,4 +48,5 @@ The result may look like this:
     
     no changes added to commit (use "git add" and/or "git commit -a")
 
+In my case, I just had so restore changes I had made in plugins/knx/dpts.py to add a data point for matching the data format of my Tebis TS System. The other changes I had made for systemd control (see chapter 1) are now integrated in version 1.1. 
  
