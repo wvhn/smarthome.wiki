@@ -143,7 +143,7 @@ Since the new service is namend "smarthome" while the old one was "smarthome.py"
 
 ### Updating eibd to systemd control
 
-The old init script has the parameters stored in "/etc/defaut/eibd":
+The old init script has the parameters stored in "/etc/default/eibd":
 
     EIB_ARGS="--daemon --Server --Tunnelling --Discovery --GroupCache --listen-tcp"
     EIB_ADDR="0.0.1"
