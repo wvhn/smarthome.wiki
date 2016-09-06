@@ -7,6 +7,7 @@ Connected to the bus over the ROT TPUART module and with the eibd daemon install
 Unfortunately, data formats are not compatible to the KNX standards. The bus interfaces behind the pushbuttons (or the control unit ?) code the ID of the respective input channel into the first four bits of the data byte. The TS 304 pushbutton interface with 4 input channels for example, delivers the HEX values 
 
 `    00, 10, 20, 30 for "off"`
+
 `    02, 12, 22, 32 for "on"`
 
 each according to the input channel used. Smarthome.py can of course write values accordingly to the bus but as soon as two or more pushbuttons on different input channels are linked to the same actuator, Smarthome.py not always receives the right status of the group address via KNX_listen because Smarthome.py just knows one single status value each for "on" and "off".  On the other hand, the Tebis TS system accepts the values 02 and 00 for "on" and "off" on all group addresses. 
