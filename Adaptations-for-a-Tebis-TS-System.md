@@ -21,7 +21,7 @@ To solve this issue, I have introduced a new data point KNX_DPT=5999 which ignor
 
 The encode routine "en5999" can be copied from the dpt 5. Both routines then have to be made available in the selector arrays at the end of the plugin. 
 
-With this modification, compatility with smarthome.py is acchieved but all items for Tebis TS need to be declares with data type "NUM". I am planning to provide the patch in the code section of github, soon.
+With this modification, compatility with smarthome.py is acchieved but all items for Tebis TS need to be declared with data type "NUM". I am planning to provide the patch in the code section of github, soon.
 
 ##Shutter Actuators##
 The shutter actuator TS 220 is used to control the shutters (blinds) on the windows. If anyone can provide the documentation for this actuator, please notify me on https://knx-user-forum.de/member/34334-wvhn.
@@ -31,7 +31,7 @@ Each shutter has only on group address which receives all commands coded in one 
      Bits 7 (MSB) and 6 most likely not relevant  
      Bits 5 and 4 code the input channel numbers of the pushbutton interface  
      Bits 3 and 2 represent the direction of motion (01 = up, 10 = down)  
-     Bits 1 and 0 code the action on the pushbutton Tasteraktion (00 = long press, 01 = release, 11 = short press)  
+     Bits 1 and 0 code the pushbutton action (00 = long press, 01 = release, 11 = short press)  
 
 Also here it is sufficient to write the four least significant bits to the bus from Smarthome.py, using the same KNX_DPT=5999. 
 
