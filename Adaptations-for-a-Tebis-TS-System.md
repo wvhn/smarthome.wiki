@@ -2,8 +2,8 @@ The Tebis TS system is an older KNX-like bus system using the KNX bus hardware b
 
 Connected to the bus over the ROT TPUART module and with the eibd daemon installed, the Raspberry Pi can listen on and write to the bus. Group adresses can now be identified by pressing each individual pushbutton in the house and recording the result with the "groupsocketlisten" command.
 
-#Data Formats#
-##Light Switches## 
+#Data Formats
+##Light Switches
 Unfortunately, data formats are not compatible to the KNX standards. The bus interfaces behind the pushbuttons (or the control unit ?) code the ID of the respective input channel into the first four bits of the data byte. The TS 304 pushbutton interface with 4 input channels for example, delivers the HEX values 
 `00, 10, 20, 30 for "off"
 02, 12, 22, 32 for "on"`
