@@ -18,7 +18,7 @@ In the same config file we need to change the sql plugin to
         class_name = SQL
         class_path = plugins.sqlite_visu2_8
 
-If you don't use the auto page generation feature from smarthomeNG you need to copy your visu pages to the respective subdirectory /var/www/smartvisu/pages/<yourpages>. Then, all your own visu pages need to be changed individually in order to use the new .svg icons and color management instead of the removed .png icons. This requires changing the file endings and also the paths of the .svg icons. 
+If you don't use the auto page generation feature from smarthomeNG you need to copy your visu pages to the respective subdirectory /var/www/smartvisu/pages/(yourpages). Then, all your own visu pages need to be changed individually in order to use the new .svg icons and color management instead of the removed .png icons. This requires changing the file endings and also the paths of the .svg icons. 
 
 Old in V2.7
 
@@ -28,4 +28,4 @@ New in V2.8
 
     {{ basic.dual('zi6', 'ug.zimmer6.licht', icon0~'light_ceiling_light.svg', icon0~'light_ceiling_light.svg','1','0', 'icon1') }}
 
-Change any own widgets accordingly. After you have done this, clear the smartvisu/temp subdirectory to delete all cached pages, restart smarthomeNG and open smartvisu in your browser. The config page will open at the first access and you need to set your configuration and your pages directory <yourpages>.
+Change any own widgets accordingly. After you have done this, clear the smartvisu/temp subdirectory to delete all cached pages, restart smarthomeNG and open smartvisu in your browser. The config page will open at the first access and you need to set your configuration and your pages directory (yourpages).
