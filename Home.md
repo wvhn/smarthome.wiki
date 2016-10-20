@@ -8,6 +8,7 @@ Here are some modifications I made to smarthome.py (https://github.com/mknx/smar
 
 [3. Upgrading smarthomeNG.py V1.1 to V1.2](https://github.com/wvhn/smarthome/wiki/Upgrading-smarthomeNG.py-V1.1-to-V1.2)
 
+[4. Upgrading smartvisu V2.7 to V2.8](https://github.com/wvhn/smarthome/wiki/Upgrading-smartvisu-V2.7-to-V2.8)
 
 # Configuration Changes 
 
