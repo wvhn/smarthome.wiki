@@ -10,16 +10,14 @@ As long as you haven't changed any of the original files of V1.1 the upgrade wil
 
 Since the smartvisu plugins have changed in V1.2, etc/plugin.conf needs to be changed: 
 
-`
-[visu]
-    class_name = WebSocket
-    class_path = plugins.visu_websocket
+    [visu]
+        class_name = WebSocket
+        class_path = plugins.visu_websocket
     #    ip='0.0.0.0'
     #    port=2424  
     #    tls = no
-    wsproto = 3
+        wsproto = 3
     #    acl = ro
-`
 
 Restart smarthome with
 
