@@ -8,7 +8,7 @@ After installation of the new version, the access rights need to be adjusted:
 
     sudo chmod -R 775 smartvisu
 
-Smartvisu runs with smarthome protocol version 4 per default. So we set the version in /usr/smarthome/etc/pluin.conf to 
+Smartvisu runs with smarthome protocol version 4 per default. So we set the version in /usr/smarthome/etc/plugin.conf to 
 
     wsproto = 4
 
