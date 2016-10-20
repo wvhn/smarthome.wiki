@@ -6,7 +6,7 @@ Here are some modifications I made to smarthome.py (https://github.com/mknx/smar
 
 [2. Upgrading smarthome.py V1.0 to smarthomeNG.py V1.1](https://github.com/wvhn/smarthome/wiki/Upgrading-smarthome.py-V1.0-to-smarthomeNG.py-V1.1)
 
-[3. Upgrading smarthomeNG.py V1.1 to smarthomeNG.py V1.2](https://github.com/wvhn/smarthome/wiki/Upgrading-smarthomeNG.py-V1.1-to-smarthomeNG.py-V1.2)
+[3. Upgrading smarthomeNG.py V1.1 to V1.2](https://github.com/wvhn/smarthome/wiki/Upgrading-smarthomeNG.py-V1.1-to-V1.2)
 
 
 # Configuration Changes 
