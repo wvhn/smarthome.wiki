@@ -115,8 +115,8 @@ To bring smarthome under control of systemd create a new .service file:
 and enter
 
     [Unit]
-      Description=smarthome.py 
-      daemon After=network.target  
+      Description=smarthome.py daemon 
+      After=network.target  
     [Service]
       Type=forking
       ExecStart=/usr/bin/python3 /usr/smarthome/bin/smarthome.py
