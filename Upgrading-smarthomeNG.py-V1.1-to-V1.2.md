@@ -3,6 +3,7 @@ V1.2 comes with a new logging format based on yaml. To support this, we need to 
 `sudo pip install pyyaml`
 
 There is a great backend plugin now in V1.2. To run it, two more packages need to be installed:
+
      sudo pip install cherrypy
      sudo pip install jinja2
 
