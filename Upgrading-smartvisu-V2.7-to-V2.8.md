@@ -22,10 +22,12 @@ If you don't use the auto page generation feature from smarthomeNG you need to c
 
 Old in V2.7
 
-    {{ basic.dual('zi6', 'ug.zimmer6.licht', icon1~'light_ceiling_light.svg', icon0~'light_ceiling_light.svg','1','0', 'midi') }}
+    {{ basic.dual('zi6', 'ug.zimmer6.licht', icon1~'light_ceiling_light.png', icon0~'light_ceiling_light.png','1','0', 'midi') }}
 
 New in V2.8
 
-    {{ basic.dual('zi6', 'ug.zimmer6.licht', icon0~'light_ceiling_light.svg', icon0~'light_ceiling_light.svg','1','0', 'icon1') }}
+    {{ basic.dual('zi6', 'ug.zimmer6.licht', 'light_ceiling_light.svg', 'light_ceiling_light.svg','1','0', 'midi') }}
+
+This one uses default colors. Individual colors can be set in two additional parameters after the size parameter ('midi').
 
 Change any own widgets accordingly. After you have done this, clear the smartvisu/temp subdirectory to delete all cached pages, restart smarthomeNG and open smartvisu in your browser. The config page will open at the first access and you need to set your configuration and your pages directory (yourpages).
