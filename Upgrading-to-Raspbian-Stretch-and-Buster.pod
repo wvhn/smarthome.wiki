@@ -3,7 +3,8 @@ An upgrade from Jessie directly to Buster is not possible. You need to take the 
 To upgrade the system from Jessie to Stretch is relatively easy. Use the procedure described 
 [here](https://tecadmin.net/upgrade-debian-8-jessie-to-debian-9-stretch/).
 
-To run SmarthomeNG you need to install some Python modules:`
+To run SmarthomeNG you need to install some Python modules:```
+
     sudo su
     easy_install3 PIP
     pip install PSUTIL
@@ -11,7 +12,9 @@ To run SmarthomeNG you need to install some Python modules:`
     pip instalL CHERRYPY
     pip install JINJA2
     pip install RUAMEL.YAML
-    pip install PYTHON_DATEUTIL`
+    pip install PYTHON_DATEUTIL
+
+```
 
 SmarthomeNG Ver 1.5.1 starts normally after this procedure. Probably you need to import the keys for apt again if the system does not run any further update throwing the NOPUBKEY error. Make sure the rights are set correctly and update the keys:
     cd /etc/apt/trusted.gpg.d
@@ -42,3 +45,5 @@ Install additional packages needed for SmarthomeNG
 and install the Python modules from the section above again.
 
 To set up SmarthomeNG (and Apache2 for smartVISU) and to update to SmarthomeNG V1.6 use [this documentation](https://www.smarthomeng.de/user/installation/komplettanleitung_smarthomeng.html).
+
+***
