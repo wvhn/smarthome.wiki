@@ -3,7 +3,7 @@ An upgrade from Jessie directly to Buster is not possible. You need to take the 
 To upgrade the system from Jessie to Stretch is relatively easy. Use the procedure described 
 [here](https://tecadmin.net/upgrade-debian-8-jessie-to-debian-9-stretch/).
 
-To run SmarthomeNG you need to install some Python modules:
+To run SmarthomeNG you need to install some Python modules:`
     sudo su
     easy_install3 PIP
     pip install PSUTIL
@@ -11,7 +11,7 @@ To run SmarthomeNG you need to install some Python modules:
     pip instalL CHERRYPY
     pip install JINJA2
     pip install RUAMEL.YAML
-    pip install PYTHON_DATEUTIL
+    pip install PYTHON_DATEUTIL`
 
 SmarthomeNG Ver 1.5.1 starts normally after this procedure. Probably you need to import the keys for apt again if the system does not run any further update throwing the NOPUBKEY error. Make sure the rights are set correctly and update the keys:
     cd /etc/apt/trusted.gpg.d
@@ -26,7 +26,9 @@ If you still get the NOPUBKEY error import the missing key stated in the error m
 # Updating from Stretch to Buster
 Use e.g. this procedure to update to Buster: [Link](https://pimylifeup.com/upgrade-raspbian-stretch-to-raspbian-buster/)
 
-The procedure throws errors for lighttpd and the 1-Wire (ow) package. The lighttpd error is caused by changes in the openssl usage between Stretch and Buster. Instead of fixing this I installed Apache2. Re-install the ow package with
+The procedure throws errors for lighttpd and the 1-Wire (ow) package. The lighttpd error is caused by changes in the openssl usage between Stretch and Buster. Instead of fixing this I installed Apache2 which keeps the system more on track towards the "official" SmarthomeNG / smartVISU installation. 
+
+Re-install the ow package with
     sudo dpkg configure owserver
     sudo dpkg configure owhttpd
     sudo dpkg configure owftpd 
