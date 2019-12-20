@@ -4,14 +4,14 @@ To upgrade the system from Jessie to Stretch is relatively easy. Use the procedu
 [here](https://tecadmin.net/upgrade-debian-8-jessie-to-debian-9-stretch/).
 
 To run SmarthomeNG you need to install some Python modules:
-     sudo su
-     easy_install3 PIP
-     pip install PSUTIL
-     pip install PYAML
-     pip instalL CHERRYPY
-     pip install JINJA2
-     pip install RUAMEL.YAML
-     pip install PYTHON_DATEUTIL
+    sudo su
+    easy_install3 PIP
+    pip install PSUTIL
+    pip install PYAML
+    pip instalL CHERRYPY
+    pip install JINJA2
+    pip install RUAMEL.YAML
+    pip install PYTHON_DATEUTIL
 
 SmarthomeNG Ver 1.5.1 starts normally after this procedure. Probably you need to import the keys for apt again if the system does not run any further update throwing the NOPUBKEY error. Make sure the rights are set correctly and update the keys:
     cd /etc/apt/trusted.gpg.d
