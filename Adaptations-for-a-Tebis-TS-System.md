@@ -1,6 +1,7 @@
 The Tebis TS system is an older KNX-like bus system using the KNX bus hardware but proprietary data formats. The system can not be programmed via ETS but by a special control unit integrated into the installation cabinet. Pushbuttons on the control unit and the actuators make it easy to program the whole installation by hand but functionality is limited. 
 
-Connected to the bus over the ROT TPUART module and with the eibd daemon installed, the Raspberry Pi can listen on and write to the bus. Group adresses can now be identified by pressing each individual pushbutton in the house and recording the result with the "groupsocketlisten" command.
+Connected to the bus over the ROT TPUART module and with the eibd daemon installed, the Raspberry Pi can listen on and write to the bus. Group adresses can now be identified by pressing each individual pushbutton in the house and recording the result with the command
+     groupsocketlisten ip:127.0.0.1
 
 #Data Formats
 ##Light Switches
