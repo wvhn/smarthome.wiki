@@ -10,6 +10,10 @@ Here are some modifications I made to smarthome.py (https://github.com/mknx/smar
 
 [4. Upgrading smartvisu V2.7 to V2.8](https://github.com/wvhn/smarthome/wiki/Upgrading-smartvisu-V2.7-to-V2.8)
 
+[5. Upgrading to Raspbian Stretch and Buster](https://github.com/wvhn/smarthome/wiki/Upgrading-to-Raspbian-Stretch-and-Buster)
+
+[6. Upgrading from eibd to knxd] (https://github.com/wvhn/smarthome/wiki/Upgrading-from-eibd-to-knxd)
+
 # Configuration Changes 
 
 [1. Eliminating Conflicts between ROT and PIUSV+](https://github.com/wvhn/smarthome/wiki/Eliminating-Conflicts-between-ROT-and-PIUSV)
