@@ -14,6 +14,8 @@ Here are some modifications I made to smarthome.py (https://github.com/mknx/smar
 
 [6. Upgrading from eibd to knxd](https://github.com/wvhn/smarthome/wiki/Upgrading-from-eibd-to-knxd)
 
+[7. Upgrading from Raspbian Buster to Bullseye](https://github.com/wvhn/smarthome/wiki/Upgrading-Raspbian-from-Buster-to-Bullseye)
+
 
 # Configuration Changes 
 
