@@ -1,4 +1,4 @@
-There are certain limitations in Bookworm with Python 3.11 which forces users to set up virtual reqirements and is not fully tested with smarthomeNG. So it is recommended to use Python 3.9 or 3.10 for smarthomeNG. 
+There are certain limitations in Bookworm with Python 3.11 which forces users to set up virtual reqirements and is not fully tested with smarthomeNG v1.10. So it is recommended to use Python 3.9 or 3.10 for smarthomeNG until release of v1.11. 
 
 Unfortunately I had still be using smarthomeNG with Python3.7 under Bullseye and had not not installed it with Python3.9 nor installed all required Python Packages. This caused some extra work after the upgrade. So I recommend to install all required Python 3.9 modules under Bullseye and set up smarthomeNG to run in Python 3.9 *before* the upgrade to Bookworm. Python-venv should be installed with Python 3.9, too. If this is fulfilled, the likeliness of an easy start of smarthomeNG in Python 3.9 after the upgrade is quite high. 
 
