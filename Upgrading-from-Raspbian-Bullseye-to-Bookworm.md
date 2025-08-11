@@ -6,6 +6,9 @@ I followed [this instruction](https://raspberrytips.com/upgrade-raspberry-pi-os-
 
 With `sudo ln -sfn /usr/bin/python3.9 python3` I switched the default Python version to v3.9. Since Python 3.9 had not been installed completely before the OS upgrade I ran into some problems with pip version and missing dependencies "distutils" and "lib2to3". I found the dependencies for Python 3.9 in /var/cache/apt/archives and installed them using `sudo dpkg - i ...`. This breaks Python 3.11 installation. I copied the folder "/lib/python3.9/distutils" and ".../lib2to3" to backup folders and then repaired the Python 3.11 installation with `sudo sudo apt --fix-broken install`. 
 
-Now I was able to start smarthomeNG and install the missing requirements. If pip should be missing it can be installed with the script get-pip.py.
+Now I was able to start smarthomeNG under Python 3.9 and install the missing requirements. If pip should be missing it can be installed with the script get-pip.py.
 
 After all I wanted to test virtual environments. The make of a venv failed because of a missing ensure-pip module. [This post](https://stackoverflow.com/questions/65780452/ensurepip-module-not-existing-how-to-install-manually) helped me out.
+
+Switching Python to v3.11 and installing smarthomeNG in a virtual environment, I ran into new problem:
+pip did not respect the option in pip.conf to use PiWheel but tried to build scipy from scratch. On one of my sytsems it helped to increase the swap size according to [this solution](https://raspberrypi.stackexchange.com/questions/8308/how-to-install-latest-scipy-version-on-raspberry-pi). On the second Pi this did not help and so I installed scipy manually using the option `-i https://www.piwheels.org/simple` in the pip command.
