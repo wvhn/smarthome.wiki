@@ -26,7 +26,7 @@ The encode routine "en5999" can be copied from the dpt 5. Both routines then hav
 
 With this modification, compatility with smarthome.py is acchieved but all items for Tebis TS need to be declared with data type "NUM". 
 
-## Shutter Actuators
+### Shutter Actuators
 The shutter actuator TS 220 is used to control the shutters (blinds) on the windows. If anyone can provide the documentation for this actuator, please notify me on https://knx-user-forum.de/member/34334-wvhn.
 
 Each shutter has only one group address which receives all commands coded in one byte:
