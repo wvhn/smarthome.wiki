@@ -1,4 +1,7 @@
-Here are some modifications I made to smarthome.py (https://github.com/mknx/smarthome) on a Raspberry Pi 2 with ROT extension and PIUSV+ uninterruptable power supply.
+Here are some modifications I made to smarthome.py (https://github.com/mknx/smarthome) and smarthomeNG(https://github.com/smarthomeNG) on a Raspberry Pi 2 with ROT extension and PIUSV+ uninterruptable power supply to achieve control in a KNX-like “Tebis TS” system environment
+
+# Basics
+[1. Adaptions for a Tebis TS System](https://github.com/wvhn/smarthome/wiki/Adaptations-for-a-Tebis-TS-System)
 
 # Upgrade Documentation
 
