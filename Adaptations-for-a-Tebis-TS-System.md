@@ -34,7 +34,7 @@ Each shutter has only one group address which receives all commands coded in one
      Bits 7 (MSB) and 6 most likely not relevant  
      Bits 5 and 4 code the input channel numbers of the pushbutton interface  
      Bits 3 and 2 represent the direction of motion (01 = up, 10 = down)  
-     Bits 1 and 0 code the pushbutton action (00 = long press, 01 = release, 11 = short press)  
+     Bits 1 and 0 code the pushbutton action (00 = long press, 10 = release, 11 = short press / maybe 01 = release as well)  
 
 Again, it is sufficient to write the four least significant bits to the bus from Smarthome.py, using the same KNX_DPT=5999. 
 
