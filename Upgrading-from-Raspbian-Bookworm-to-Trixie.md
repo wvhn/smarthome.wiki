@@ -26,7 +26,7 @@ python3 tools/fetch_skyfield_data.py
 python3 bin/smarthome.py
 ```
 
-## Optional
+## Optional Sources Modernization
 The raspbian sources have got a new format. I changed the sources files with the command
 ```
 sudo apt modernize-sources
@@ -40,3 +40,20 @@ So I changed the file accrodingly. If the keyring is not available it must be in
 sudo apt install raspberrypi-archive-keyring
 ```
 
+## Clean up
+It seems that the packages `raspberyypi-bootloader`, `raspberrypi-kernel` and `libraspberrypi0`are crucial for booting. The upgrade has obviously not replaced them by `raspi-firmware` but apt shows them as subject to autoremove. Since I dont't expect new features on my old Pi I left the firmware unchangend und marked the packages as "manual" in order to protect them against autoremove: 
+```
+sudo apt-mark manual raspberyypi-bootloader raspberrypi-kernel libraspberrypi0
+```
+I was not sure about `telnet`. So I marked this as manual, too. Then I did 
+```
+sudo apt autoremove
+```
+and the Pi successfully rebooted afterwards. 
+
+## Fix sudo Authentification 
+After the upgrade all `sudo`commands were awfully slow. It took around 28 seconds for the password request to appear. ChatGPT guided me through the analysis and we found out that authentication was boud to winbind in `/etc/pam.d/common-auth` and `/etc/nsswitch.conf`. Removing winbind from nsswitch.conf and putting a hashtag in front of the respective line in common-auth solved the problem. Since the Pi is not a member of a Windows Domain, SAMBA does not need winbind and I removed it.
+```
+sudo systemctl disable --now winbind
+sudo apt remove winbind
+```
