@@ -21,6 +21,8 @@ Here are some modifications I made to smarthome.py (https://github.com/mknx/smar
 
 [8. Upgrading from Raspbian Bullseye to Bookworm](https://github.com/wvhn/smarthome/wiki/Upgrading-from-Raspbian-Bullseye-to-Bookworm)
 
+[9. Upgrading from Raspbian Bookworm to Trixie](https://github.com/wvhn/smarthome/wiki/Upgrading-from-Raspbian-Bookworm-to-Trixie)
+
 
 # Configuration Changes 
 
