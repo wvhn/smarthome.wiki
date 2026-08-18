@@ -18,7 +18,7 @@ This will delete python3.9-minimal as well due to the dependency.
 First of all we need to stop smarthome if it is running (started again by systemd during upgrade / should probably be better to disable the service before upgrading). Then we need to create the new virtual environment (venv):
 ```
 cd /usr/local/smarthome
-tolls/postinstall
+tools/postinstall
 ``` 
 After logging out and re-logging in the venv is active. Since I have activated lib.orb with the skyfield library I had to install skyfield first and then start smarthomeNG:
 ```
@@ -52,7 +52,7 @@ sudo apt autoremove
 and the Pi successfully rebooted afterwards. 
 
 ## Fix sudo Authentification 
-After the upgrade all `sudo`commands were awfully slow. It took around 28 seconds for the password request to appear. ChatGPT guided me through the analysis and we found out that authentication was boud to winbind in `/etc/pam.d/common-auth` and `/etc/nsswitch.conf`. Removing winbind from nsswitch.conf and putting a hashtag in front of the respective line in common-auth solved the problem. Since the Pi is not a member of a Windows Domain, SAMBA does not need winbind and I removed it.
+After the upgrade all `sudo`commands were awfully slow. It took around 28 seconds for the password request to appear. ChatGPT guided me through the analysis and we found out that authentication was bound to winbind in `/etc/pam.d/common-auth` and `/etc/nsswitch.conf`. Removing winbind from nsswitch.conf and putting a hashtag in front of the respective line in common-auth solved the problem. Since the Pi is not a member of a Windows Domain, SAMBA does not need winbind and I removed it.
 ```
 sudo systemctl disable --now winbind
 sudo apt remove winbind
